@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="DravTech builds high-performance websites, ecommerce stores and custom systems, backed by rigorous research." />
+    <title>DravTech — Websites, Ecommerce &amp; Custom Systems</title>
+    <style>
+      /* ── Splash loader — shown before JS mounts ────────────────── */
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+      }
+      #splash-ring {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid #e5e5e5;
+        border-top-color: #dc2626;
+        animation: splash-spin 0.75s linear infinite;
+      }
+      #splash-bar-wrap {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        overflow: hidden;
+        z-index: 10000;
+      }
+      #splash-bar {
+        position: absolute;
+        inset: 0;
+        background: #dc2626;
+        animation: splash-progress 1.4s ease-in-out infinite;
+      }
+      #splash-label {
+        margin-top: 18px;
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        font-weight: 700;
+        color: #dc2626;
+        font-family: system-ui, sans-serif;
+      }
+      @keyframes splash-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes splash-progress {
+        0%   { transform: translateX(-100%); }
+        50%  { transform: translateX(0%); }
+        100% { transform: translateX(100%); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash: visible immediately, removed by spa-entry.tsx after React mounts -->
+    <div id="splash-bar-wrap"><div id="splash-bar"></div></div>
+    <div id="splash">
+      <div id="splash-ring"></div>
+      <p id="splash-label">DRAVTECH</p>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/spa-entry.tsx"></script>
+  </body>
+</html>
